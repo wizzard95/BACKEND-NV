@@ -7,19 +7,6 @@ const preference = new Preference(client)
 export const createOrder = async (req, res) => {
     try {
         const { items, payer, shippingInfo } = req.body
-
-        if (!items || !items.length) {
-            return res.status(400).json({
-                success: false,
-                message: 'Se requieren items para crear la orden',
-            })
-        }
-        if (!payer || !payer.email) {
-            return res.status(400).json({
-                success: false,
-                message: 'Se requiere email del comprador',
-            })
-        }
         //* CREAR LA ORDEN EN LA BASE DE DATOS PRIMERO
         const newOrder = new OrderModel({
             products: items.map((item) => ({

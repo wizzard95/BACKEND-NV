@@ -1,8 +1,6 @@
 import bcrypt from 'bcryptjs'
 import jwt from 'jsonwebtoken'
 import UserModel from '../models/UserModel.js'
-import { registerSchema, loginSchema } from '../schemas/authSchema.js'
-import { ZodError } from 'zod'
 
 export const registerUser = async (req, res) => {
     try {
@@ -10,7 +8,7 @@ export const registerUser = async (req, res) => {
         const JWT_SECRET = process.env.JWT_SECRET
 
         //* Extraer los datos del usuario
-        const { username, email, password } = registerSchema.parse(req.body)
+        const { username, email, password } = req.body
 
         // * Comprobar si existe el usuario
         const existingUser = await UserModel.findOne({ email })
@@ -37,13 +35,11 @@ export const registerUser = async (req, res) => {
             expiresIn: '1h',
         })
         console.log('TOKEN:', token)
-        // * header.payload.signature
 
-        // * Envciar el token como una cookie hacia el navegador
-        //* para conectar con el frontend
+        // * Enviar el token como una cookie hacia el navegador
         res.cookie('accessToken', token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production', // true
+            secure: process.env.NODE_ENV === 'production',
             sameSite: process.env.NODE_ENV == 'production' ? 'none' : 'lax',
             maxAge: 60 * 60 * 1000,
         })
@@ -119,19 +115,16 @@ export const loginUser = async (req, res) => {
         //* obtener la clave secreta del entorno
         const JWT_SECRET = process.env.JWT_SECRET
 
-        //* extraer el emial y contraseña del cuerpo de la peticion, ademas validarla
-        const { email, password } = loginSchema.parse(req.body)
-        //res.json({ email: email, password: password })
+        //* extraer el email y contraseña del cuerpo de la peticion
+        const { email, password } = req.body
 
         //* Buscar usuario por email
         const user = await UserModel.findOne({ email })
-        //res.json(user)
         if (!user) {
             return res.status(400).json({ message: 'Credenciales inválidas' })
         }
         //* Comparar las contraseñas
         const isPasswordValid = await bcrypt.compare(password, user.password)
-        //res.json({ passwordvalid: isPasswordValid })
         if (!isPasswordValid) {
             return res.status(400).json({ message: 'Credenciales inválidas' })
         }
@@ -151,20 +144,13 @@ export const loginUser = async (req, res) => {
         }
         res.cookie('accessToken', token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production', // true
+            secure: process.env.NODE_ENV === 'production',
             sameSite: process.env.NODE_ENV == 'production' ? 'none' : 'lax',
             maxAge: 60 * 60 * 1000,
         })
-
             .status(200)
             .json(userData)
     } catch (error) {
-        if (error instanceof ZodError) {
-            return res
-                .status(400)
-                .json(error.issues.map((issue) => ({ message: issue.message })))
-        }
-
         console.error('Error en loginUser:', error)
         res.status(500).json({ message: 'Error al iniciar sesión' })
     }

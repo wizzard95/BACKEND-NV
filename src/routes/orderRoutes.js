@@ -1,9 +1,10 @@
 import express from 'express'
 import { createOrder } from '../controllers/orderControllers.js'
+import { validate } from '../middleware/validate.js'
+import { orderSchema } from '../schemas/orderSchema.js'
 
 const router = express.Router()
 
-//* CREAR NUEVA ORDEN DE COMPRA Y GENENAR PREFERENCIA DE PAGO DE MERCADO PAGO
-router.post('/create', createOrder)
+router.post('/create', validate(orderSchema), createOrder)
 
 export default router

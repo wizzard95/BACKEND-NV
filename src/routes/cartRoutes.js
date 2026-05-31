@@ -7,20 +7,29 @@ import {
     clearCart,
     getCartTotal,
 } from '../controllers/cartControllers.js'
+import { validate } from '../middleware/validate.js'
+import {
+    addToCartSchema,
+    updateCartBodySchema,
+    removeFromCartBodySchema,
+} from '../schemas/cartSchema.js'
+
 const router = express.Router()
 
-// Rutas que verificarn que el usuario accesa solo a su propio carrito
-router.get('/get/:userId', getCart) // getCart
+router.get('/get/:userId', getCart)
 
-router.get('/total/:userId', getCartTotal) // getCartTotal
+router.get('/total/:userId', getCartTotal)
 
-router.put('/update/:userId', updateCart) // updateCart
+router.put('/update/:userId', validate(updateCartBodySchema), updateCart)
 
-router.delete('/removeProduct/:userId', removeProductFromCart) // removeProductFromCart
+router.delete(
+    '/removeProduct/:userId',
+    validate(removeFromCartBodySchema),
+    removeProductFromCart
+)
 
-router.delete('/clear/:userId', clearCart) // clearCart
+router.delete('/clear/:userId', clearCart)
 
-// Ruta para agregar al carrito (no necesita userId)
-router.post('/add', addToCart) // addToCart
+router.post('/add', validate(addToCartSchema), addToCart)
 
 export default router

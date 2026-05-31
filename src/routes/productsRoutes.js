@@ -6,17 +6,17 @@ import {
     getAllProducts,
     deleteProduct,
 } from '../controllers/productsControllers.js'
+import { validate } from '../middleware/validate.js'
+import { productSchema } from '../schemas/productSchema.js'
 
 const router = express.Router()
 
-// * rutas publicas
-router.get('/', getAllProducts) //* obtener todos los productos
+router.get('/', getAllProducts)
 
-router.get('/:id', getProductById) //* Obtener productos por id
+router.get('/:id', getProductById)
 
-//* rutas protegidas (solo administradores pueden modificar producto)
-router.post('/', createProduct) // crear producto
-router.put('/:id', updateProduct) // actualizar un producto
-router.delete('/:id', deleteProduct) // eliminar un producto
+router.post('/', validate(productSchema), createProduct)
+router.put('/:id', validate(productSchema.partial()), updateProduct)
+router.delete('/:id', deleteProduct)
 
 export default router
