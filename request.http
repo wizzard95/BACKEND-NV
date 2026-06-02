@@ -3,8 +3,8 @@ POST http://localhost:3001/api/auth/register
 Content-Type: application/json
 
 {
-    "username": "marcela",
-    "email": "marcela@gmail.com",
+    "username": "damian",
+    "email": "damian@gmail.com",
     "password": "123456"
 
 }

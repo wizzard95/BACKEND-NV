@@ -56,3 +56,23 @@ npm install mongoose@8.17.1
 mongodb+srv://ecomercemongo_db_user:GPTGxMKmFcqdOy5D@ecomercecluster.msxzvkc.mongodb.net/?appName=ecomerceCluster
 
 JWT_SECRET=ecomercejson123
+
+ULTIMA URI: MONGO_DB_URI=mongodb://ecomercemongo_db_user:GPTGxMKmFcqdOy5D@ac-fevlfaa-shard-00-00.msxzvkc.mongodb.net:27017,ac-fevlfaa-shard-00-01.msxzvkc.mongodb.net:27017,ac-fevlfaa-shard-00-02.msxzvkc.mongodb.net:27017/ecomerceDB?authSource=admin&ssl=true&retryWrites=true&w=majority
+
+MONGO_DB_USER=ecomercemongo_db_user
+
+MONGO_DB_PASSWORD=GPTGxMKmFcqdOy5D
+
+MONGO_DB_NAME=ecomerceDB
+
+<!-- MONGO -->
+
+damcursor1_db_user
+
+82k5cfMFZXLDnlm8
+
+mongodb+srv://damcursor1_db_user:82k5cfMFZXLDnlm8@tiendacluster.6fbiqxj.mongodb.net/?appName=tiendaCluster
+
+mongodb+srv://damcursor1_db_user:<db_password>@tiendacluster.6fbiqxj.mongodb.net/?appName=tiendaCluster
+
+mongodb+srv://<db_username>:<db_password>@tiendacluster.6fbiqxj.mongodb.net/?appName=tiendaCluster
